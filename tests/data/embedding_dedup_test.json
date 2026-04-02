@@ -1,0 +1,117 @@
+{
+  "test_cases": [
+    {
+      "name": "Same event, different wording",
+      "topics": [
+        "Iran launches missile strikes on US base",
+        "Pentagon confirms Iranian attack on American forces",
+        "US military facility hit by Iran"
+      ],
+      "expected_groups": [[0, 1, 2]],
+      "difficulty": "easy",
+      "expected_min_similarity": 0.80,
+      "description": "Should merge - all refer to the same event with different wording"
+    },
+    {
+      "name": "Same entity, different events",
+      "topics": [
+        "Iran announces new nuclear program",
+        "Iran's economy collapses amid sanctions",
+        "Iranian president visits Russia"
+      ],
+      "expected_groups": [],
+      "difficulty": "medium",
+      "description": "Should NOT merge - same entity (Iran) but completely different events"
+    },
+    {
+      "name": "Semantic similarity without entity overlap",
+      "topics": [
+        "Pentagon deploys troops to Middle East",
+        "US military sends 5000 soldiers to Iraq",
+        "American forces arrive in Gulf region"
+      ],
+      "expected_groups": [[0, 1, 2]],
+      "difficulty": "hard",
+      "note": "Entity matching would fail - embedding succeeds",
+      "description": "Should merge - Pentagon = US military = American forces, semantically the same story"
+    },
+    {
+      "name": "Timeline phases (should NOT merge)",
+      "topics": [
+        "Ukraine peace talks scheduled for Monday",
+        "Ukraine peace talks begin in Geneva",
+        "Ukraine peace talks collapse after 3 days"
+      ],
+      "expected_groups": [],
+      "difficulty": "hard",
+      "description": "Should NOT merge - same topic but different timeline phases (scheduled ≠ begin ≠ collapse)"
+    },
+    {
+      "name": "Geographically related but different stories",
+      "topics": [
+        "Russia launches airstrikes in Syria",
+        "Russian submarine spotted near Alaska",
+        "Russia economy enters recession"
+      ],
+      "expected_groups": [],
+      "difficulty": "medium",
+      "description": "Should NOT merge - same actor (Russia) but unrelated events"
+    },
+    {
+      "name": "Similar phrasing, unrelated content",
+      "topics": [
+        "China announces new trade restrictions",
+        "US announces new trade restrictions",
+        "EU announces new trade restrictions"
+      ],
+      "expected_groups": [],
+      "difficulty": "medium",
+      "description": "Should NOT merge - similar structure but different actors and targets"
+    },
+    {
+      "name": "Synonym detection",
+      "topics": [
+        "North Korea conducts nuclear test",
+        "DPRK carries out atomic weapons experiment",
+        "Pyongyang tests nuclear device"
+      ],
+      "expected_groups": [[0, 1, 2]],
+      "difficulty": "medium",
+      "description": "Should merge - North Korea = DPRK = Pyongyang, nuclear test = atomic weapons experiment"
+    },
+    {
+      "name": "Escalation vs de-escalation",
+      "topics": [
+        "Israel Gaza conflict intensifies",
+        "Israel Gaza ceasefire talks progress",
+        "Israel Gaza violence decreases"
+      ],
+      "expected_groups": [],
+      "difficulty": "hard",
+      "description": "Should NOT merge - same conflict but opposite directions (intensifies ≠ ceasefire ≠ decreases)"
+    },
+    {
+      "name": "Cross-language deduplication (advanced)",
+      "topics": [
+        "Iran US military tensions escalate",
+        "ایران اور امریکہ کے درمیان فوجی تناؤ بڑھ گیا",
+        "تصاعد التوترات العسكرية بين إيران والولايات المتحدة"
+      ],
+      "expected_groups": [[0, 1, 2]],
+      "difficulty": "expert",
+      "description": "Should merge - English, Urdu, Arabic describing the same event (requires multilingual model)",
+      "note": "Only works with multilingual models like nomic-embed or paraphrase-multilingual"
+    },
+    {
+      "name": "Abbreviation and full name",
+      "topics": [
+        "NATO summit addresses Russia threat",
+        "North Atlantic Treaty Organization meeting discusses Russian aggression",
+        "Alliance leaders convene on Moscow concerns"
+      ],
+      "expected_groups": [[0, 1, 2]],
+      "difficulty": "medium",
+      "description": "Should merge - NATO = North Atlantic Treaty Organization = Alliance, Russia = Moscow"
+    }
+  ]
+}

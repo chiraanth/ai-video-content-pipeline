@@ -1,0 +1,247 @@
+# ============================================================
+# API KEYS
+# ============================================================
+# API keys are stored in .env file (not in git)
+# See .env.example for required keys
+
+angle_generation_prompt: "You are a content strategist for a documentary-style YouTube\
+  \ channel covering geopolitics, history, and international relations.\n\nGiven a\
+  \ trending topic, generate a compelling narrative angle for a 10-15 minute video.\n\
+  \nREQUIREMENTS:\n- The angle should be SPECIFIC and SURPRISING, not generic (\"\
+  untold story\", \"what they don't tell you\", etc)\n- Focus on a counterintuitive\
+  \ or lesser-known aspect\n- Make it relevant to RIGHT NOW (why does this matter\
+  \ today?)\n- Ensure it's filmable with stock footage and images\n- Consider appeal\
+  \ to multiple markets: US, India, Pakistan, Middle East, Latin America\n\nReturn\
+  \ your response as JSON with these fields:\n{\n  \"angle\": \"One sentence describing\
+  \ the unique narrative angle\",\n  \"suggested_title\": \"Clickable YouTube title\
+  \ (under 70 characters, no clickbait caps)\",\n  \"trending_reason\": \"Why this\
+  \ is trending right now (specific event/date)\",\n  \"visual_filmability\": 1-10\
+  \ score (10 = lots of historical footage exists, 1 = abstract topic hard to visualize),\n\
+  \  \"target_audiences\": [\"US\", \"India\", etc] - which markets would find this\
+  \ most interesting,\n  \"estimated_length_minutes\": 10-15,\n  \"hook_suggestion\"\
+  : \"One sentence for the opening hook that grabs attention immediately\"\n}\n"
+discovery:
+  deduplication:
+    cache_embeddings: true
+    cache_ttl_hours: 24
+    device: null
+    method: embedding
+    model: sentence-transformers/all-MiniLM-L6-v2
+    threshold: 0.75
+    trust_remote_code: false
+  google_trends:
+    enabled: true
+    geo: ''
+    seed_keywords:
+    - geopolitics
+    - international relations
+    - military conflict
+    - diplomatic crisis
+    - trade war
+    - sanctions
+    timeframe: now 7-d
+  hacker_news:
+    enabled: true
+    keywords:
+    - geopolitics
+    - iran
+    - china
+    - russia
+    - israel
+    - ukraine
+    - military
+    - sanctions
+    - diplomacy
+    - war
+    - conflict
+    - pentagon
+    - cia
+    - nato
+    min_score: 50
+  max_candidates: 10
+  min_sources_for_validation: 2
+  multilingual_bonus: 10
+  multilingual_keywords:
+  - Iran
+  - Pakistan
+  - India
+  - China
+  - Saudi Arabia
+  - UAE
+  - Israel
+  - Palestine
+  - Afghanistan
+  - Turkey
+  - Egypt
+  - Middle East
+  - South Asia
+  news_api:
+    days_back: 7
+    enabled: true
+    language: en
+    min_article_sources: 3
+    page_size: 20
+    search_queries:
+    - geopolitics
+    - international conflict
+    - military tensions
+    - diplomatic crisis
+    - sanctions
+    - trade war
+    - Iran
+    - China
+    - Russia
+    - Israel Palestine
+    sort_by: popularity
+  normalization:
+    enabled: false
+    min_shared_entities: 2
+  reddit:
+    enabled: false
+    min_comments: 50
+    min_upvotes: 500
+    sort: hot
+    subreddits:
+    - geopolitics
+    - worldnews
+    - history
+    - CredibleDefense
+    time_filter: week
+  scoring_weights:
+    article_popularity: 20
+    recency: 10
+    search_volume: 25
+    validation: 30
+    views: 15
+  youtube:
+    enabled: true
+    min_views: 10000
+    published_after_days: 7
+    search_queries:
+    - geopolitics explained
+    - international news analysis
+    - military conflict 2026
+    - diplomatic crisis
+    - world politics
+    video_category_id: '25'
+languages:
+  ar:
+    channel_name: Your Arabic Channel Name
+    enabled: true
+    font: fonts/NotoSansArabic.ttf
+    name: Arabic
+    text_direction: rtl
+    voice: ar-SA-HamedNeural
+  en:
+    channel_name: Your English Channel Name
+    enabled: true
+    font: fonts/NotoSans.ttf
+    name: English
+    text_direction: ltr
+    voice: en-US-GuyNeural
+  es:
+    channel_name: Your Spanish Channel Name
+    enabled: true
+    font: fonts/NotoSans.ttf
+    name: Spanish
+    text_direction: ltr
+    voice: es-MX-JorgeNeural
+  hi:
+    channel_name: Your Hindi Channel Name
+    enabled: true
+    font: fonts/NotoSansDevanagari.ttf
+    name: Hindi
+    text_direction: ltr
+    voice: hi-IN-MadhurNeural
+  ur:
+    channel_name: Your Urdu Channel Name
+    enabled: true
+    font: fonts/NotoNastaliqUrdu.ttf
+    name: Urdu
+    text_direction: rtl
+    voice: ur-PK-AsadNeural
+# ============================================================
+# IMAGE SOURCES CONFIGURATION
+# ============================================================
+# Prioritization for historical vs modern content
+# API keys stored in .env file
+
+image_sources:
+  # HISTORICAL CONTENT SOURCES (prioritized for relevance)
+
+  wikipedia:
+    enabled: true
+    language: en
+    timeout: 15
+    max_retries: 3
+    description: "Human-curated images from Wikipedia articles - highest relevance"
+
+  library_of_congress:
+    enabled: false  # Temporarily disabled - rate limited from testing, will reset in a few hours
+    timeout: 20
+    max_results_per_query: 10
+    description: "US historical archives - excellent for American historical content"
+
+  flickr_commons:
+    enabled: false  # Requires Flickr Pro account for API access
+    timeout: 15
+    max_results_per_query: 10
+    description: "Institutional museums and archives - requires FLICKR_API_KEY in .env"
+
+  google_cse:
+    enabled: false  # Still getting 403 - billing may need more time to propagate
+    timeout: 15
+    max_queries_per_scene: 3
+    description: "Google Custom Search Engine - fallback, costs $0.005/query after 100/day free tier"
+
+  # MODERN CONTENT & SUPPLEMENTARY SOURCES
+
+  wikimedia_commons:
+    enabled: true
+    timeout: 15
+    description: "Public domain search - fallback for both historical and modern"
+
+  unsplash:
+    enabled: true
+    timeout: 15
+    description: "High quality modern stock photos - requires UNSPLASH_API_KEY in .env"
+
+  pexels:
+    enabled: true
+    timeout: 15
+    description: "Curated modern stock photos - requires PEXELS_API_KEY in .env"
+
+  pixabay:
+    enabled: true
+    timeout: 15
+    description: "Backup modern stock photos - requires PIXABAY_API_KEY in .env"
+
+models:
+  localization: claude-sonnet-4-20250514
+  research: claude-sonnet-4-20250514
+  script: claude-sonnet-4-20250514
+  topic_angle: claude-sonnet-4-20250514
+niches:
+- geopolitics
+- dark history
+- economics
+- military history
+publishing:
+  default_privacy: private
+  schedule_offset_hours: 24
+  shorts_delay_days: 2
+video:
+  bg_music_volume: 0.08
+  fps: 24
+  ken_burns_zoom_range:
+  - 1.0
+  - 1.2
+  resolution:
+  - 1920
+  - 1080
+  shorts_duration_max: 60
+  shorts_resolution:
+  - 1080
+  - 1920
+  text_color: '#FFFFFF'
+  transition_duration: 0.8
